@@ -1,0 +1,365 @@
+Structure du dossier pour le volume MAHEFA
+Le numéro de série du volume est 2A5B-85B0
+E:.
+|   .babelrc.js
+|   .browserslistrc
+|   .bundlewatch.config.json
+|   .dockerignore
+|   .editorconfig
+|   .eslintignore
+|   .eslintrc.json
+|   .gitattributes
+|   .gitignore
+|   .gitpod.yml
+|   .hintrc
+|   .lgtm.yml
+|   .npmignore
+|   .stylelintignore
+|   .stylelintrc
+|   azure-pipelines.yml
+|   CODE_OF_CONDUCT.md
+|   docker-compose.yml
+|   Dockerfile
+|   favicon.ico
+|   Global.asax
+|   LICENSE
+|   main.aspx
+|   package-lock.json
+|   package.json
+|   README.md
+|   structurepage.yaml
+|   Transaction.sln
+|   web.config
+|
++---.github
+|   |   CONTRIBUTING.md
+|   |   dependabot.yml
+|   |
+|   +---codeql
+|   |       codeql-config.yml
+|   |
+|   +---ISSUE_TEMPLATE
+|   |       bug-report-for-adminlte-v3.1-x.md
+|   |       feature-request-for-adminlte-v4-x.md
+|   |
+|   \---workflows
+|           ci.yml
+|           codeql.yml
+|           docs.yml
+|           lint.yml
+|
++---App_code
+|       AuthHelper.cs
+|
++---auth
+|   |   Login.aspx
+|   |   Login.aspx.cs
+|   |   Logout.aspx
+|   |
+|   \---css
+|           style.css
+|
++---backup
+|   |   MONAPPECOLE2.bak
+|   |
+|   \---logs
+|           backup_history.txt
+|
++---bin
+|       licence.key
+|
++---img
+|       Modif.jpg
+|       spa_methode_comparaison.svg
+|       structure.html
+|       WhatsApp Image 2025-09-11 à 07.31.59_791b46b0.jpg
+|
++---pages
+|   +---accueil
+|   |   \---dashboards
+|   |       |   index.aspx
+|   |       |   index.cs
+|   |       |
+|   |       +---css
+|   |       |       dashboard.css
+|   |       |       style.css
+|   |       |
+|   |       \---js
+|   |               chart.umd.min.js
+|   |               dashboard.js
+|   |               script.js
+|   |
+|   +---administrations
+|   |   +---annee
+|   |   |   |   annee.aspx
+|   |   |   |   annee.cs
+|   |   |   |
+|   |   |   +---css
+|   |   |   |       dashboard.css
+|   |   |   |       style.css
+|   |   |   |
+|   |   |   +---handlers
+|   |   |   |       AjouterAnnee.ashx
+|   |   |   |       GetAnnee.ashx
+|   |   |   |       ModifierAnnee.ashx
+|   |   |   |       SupprimerAnnee.ashx
+|   |   |   |
+|   |   |   \---js
+|   |   |           annee.js
+|   |   |
+|   |   +---requete
+|   |   |   |   requetes.aspx
+|   |   |   |   requetes.cs
+|   |   |   |
+|   |   |   +---handlers
+|   |   |   |       ExecuteSQL.ashx
+|   |   |   |
+|   |   |   \---js
+|   |   |           script.js
+|   |   |
+|   |   +---utilisateur
+|   |   |   |   utilisateur.aspx
+|   |   |   |   utilisateurs.cs
+|   |   |   |
+|   |   |   +---api
+|   |   |   |       DeleteUser.aspx
+|   |   |   |       ListUser.aspx
+|   |   |   |       updateUser.aspx
+|   |   |   |       users.aspx
+|   |   |   |
+|   |   |   +---css
+|   |   |   |       dashboard.css
+|   |   |   |       style.css
+|   |   |   |
+|   |   |   +---handlers
+|   |   |   |       GetUsers.ashx
+|   |   |   |
+|   |   |   \---js
+|   |   |           users.js
+|   |   |
+|   |   \---utilitaires
+|   |       |   utilitaires.aspx
+|   |       |   utilitaires.cs
+|   |       |
+|   |       +---css
+|   |       |       dashboard.css
+|   |       |       style.css
+|   |       |
+|   |       +---handlers
+|   |       |       ImportEleves.ashx
+|   |       |
+|   |       \---js
+|   |               utilitaire.js
+|   |
+|   +---error
+|   |       Error500.aspx
+|   |       Error500.aspx.cs
+|   |
+|   +---modules
+|   |   +---absences
+|   |   |   |   absences.aspx
+|   |   |   |   absences.cs
+|   |   |   |
+|   |   |   +---css
+|   |   |   |       style.css
+|   |   |   |
+|   |   |   +---handlers
+|   |   |   |       AjouterAbsence.ashx
+|   |   |   |       GetAbsence.ashx
+|   |   |   |       ModifierAbsence.ashx
+|   |   |   |       SupprimerAbsence.ashx
+|   |   |   |
+|   |   |   \---js
+|   |   |           absences.js
+|   |   |
+|   |   +---bulletins
+|   |   |   |   bulletins.aspx
+|   |   |   |   bulletins.cs
+|   |   |   |
+|   |   |   +---css
+|   |   |   |       style.css
+|   |   |   |
+|   |   |   \---js
+|   |   |           bulletins.js
+|   |   |
+|   |   +---eleves
+|   |   |   |   eleves.aspx
+|   |   |   |   eleves.cs
+|   |   |   |
+|   |   |   +---css
+|   |   |   |       style.css
+|   |   |   |
+|   |   |   +---handlers
+|   |   |   |       AjouterEleve.ashx
+|   |   |   |       GetEleve.ashx
+|   |   |   |       ImportEleves.ashx
+|   |   |   |       ModifierEleve.ashx
+|   |   |   |       SupprimerEleve.ashx
+|   |   |   |
+|   |   |   \---js
+|   |   |           eleves.js
+|   |   |
+|   |   \---frais
+|   |       |   frais.aspx
+|   |       |   frais.cs
+|   |       |
+|   |       +---css
+|   |       |       style.css
+|   |       |
+|   |       \---js
+|   |               frais.js
+|   |
+|   +---parametres
+|   |   +---classes
+|   |   |   |   classes.aspx
+|   |   |   |   classes.cs
+|   |   |   |
+|   |   |   +---css
+|   |   |   |       style.css
+|   |   |   |       style1.css
+|   |   |   |
+|   |   |   +---handlers
+|   |   |   |       AjouterClasse.ashx
+|   |   |   |       GetClasse.ashx
+|   |   |   |       ModifierClasse.ashx
+|   |   |   |       SupprimerClasse.ashx
+|   |   |   |
+|   |   |   \---js
+|   |   |           classe.js
+|   |   |
+|   |   +---matieres
+|   |   |   |   matieres.aspx
+|   |   |   |   matieres.cs
+|   |   |   |
+|   |   |   +---css
+|   |   |   |       style.css
+|   |   |   |
+|   |   |   +---handlers
+|   |   |   |       AjouterMatiere.ashx
+|   |   |   |       GetMatieres.ashx
+|   |   |   |       ModifierMatiere.ashx
+|   |   |   |       SupprimerMatiere.ashx
+|   |   |   |
+|   |   |   \---js
+|   |   |           matieres.js
+|   |   |
+|   |   +---niveaux
+|   |   |   |   niveaux.aspx
+|   |   |   |   niveaux.cs
+|   |   |   |
+|   |   |   +---css
+|   |   |   |       style.css
+|   |   |   |
+|   |   |   +---handlers
+|   |   |   |       AjouterNiveau.ashx
+|   |   |   |       GetNiveaux.ashx
+|   |   |   |       handlers_niveaux.cs
+|   |   |   |       ModifierNiveau.ashx
+|   |   |   |       SupprimerNiveau.ashx
+|   |   |   |
+|   |   |   \---js
+|   |   |           niveaux.js
+|   |   |
+|   |   \---salles
+|   |       |   salles.aspx
+|   |       |   salles.cs
+|   |       |
+|   |       +---css
+|   |       |       style.css
+|   |       |
+|   |       +---handlers
+|   |       |       AjouterSalle.ashx
+|   |       |       GetSalles.ashx
+|   |       |       handlers_salles.cs
+|   |       |       ModifierSalle.ashx
+|   |       |       SupprimerSalle.ashx
+|   |       |
+|   |       \---js
+|   |               salles.js
+|   |
+|   +---_assets
+|   |   +---css
+|   |   |       adminlte.min.css
+|   |   |       adminlte.min.css.map
+|   |   |       all.min.css
+|   |   |       family.css
+|   |   |       fontawesome.css
+|   |   |       fontawesome.min.css
+|   |   |       global.css
+|   |   |       icheck-bootstrap.css
+|   |   |       icheck-bootstrap.min.css
+|   |   |       LICENSE
+|   |   |       responsive-additions.css
+|   |   |
+|   |   +---js
+|   |   |       adminlte.min.js
+|   |   |       adminlte.min.js.map
+|   |   |       bootstrap.bundle.min.js
+|   |   |       bootstrap.bundle.min.js.map
+|   |   |       bootstrap.min.js
+|   |   |       global.js
+|   |   |       jquery-3.6.0.min.js
+|   |   |       jquery.min.js
+|   |   |       jquery.min.map
+|   |   |       jspdf.plugin.autotable.min.js
+|   |   |       jspdf.umd.min.js
+|   |   |       jszip.js
+|   |   |       jszip.min.js
+|   |   |       lottie.min.js
+|   |   |       mode.js
+|   |   |       pdfmake.js
+|   |   |       pdfmake.js.map
+|   |   |       pdfmake.min.js
+|   |   |       pdfmake.min.js.map
+|   |   |       sidebar-responsive.js
+|   |   |       spa.js
+|   |   |       sweetalert2.all.js
+|   |   |       sweetalert2.all.min.js
+|   |   |       sweetalert2.css
+|   |   |       sweetalert2.js
+|   |   |       sweetalert2.min.css
+|   |   |       sweetalert2.min.js
+|   |   |       sweetalert2@11.js
+|   |   |       vfs_fonts.js
+|   |   |       xlsx.full.min.js
+|   |   |       xlsx.min.js
+|   |   |
+|   |   +---json
+|   |   |       lottieflow-loading-08-000000-easey.json
+|   |   |
+|   |   +---lang
+|   |   |       en.json
+|   |   |       fr.json
+|   |   |
+|   |   +---svg
+|   |   |       arrow-circle-right.svg
+|   |   |
+|   |   \---webfonts
+|   |           fa-brands-400.eot
+|   |           fa-brands-400.svg
+|   |           fa-brands-400.ttf
+|   |           fa-brands-400.woff
+|   |           fa-brands-400.woff2
+|   |           fa-regular-400.eot
+|   |           fa-regular-400.svg
+|   |           fa-regular-400.ttf
+|   |           fa-regular-400.woff
+|   |           fa-regular-400.woff2
+|   |           fa-solid-900.eot
+|   |           fa-solid-900.svg
+|   |           fa-solid-900.ttf
+|   |           fa-solid-900.woff
+|   |           fa-solid-900.woff2
+|   |
+|   \---_shell
+|       \---shell
+|           |   shell.aspx
+|           |   shell.cs
+|           |   style.css
+|           |
+|           \---js
++---s
+|       sauvegarde_auto.bat
+|
+\---update
+        MONAPP2.0.sql

@@ -1,0 +1,169 @@
+/* Styles pour la page Requêtes SQL */
+
+/* Console SQL */
+#card_console {
+    margin-top: 20px;
+}
+
+/* Zone d'édition SQL */
+#sqlConsole {
+    font-family: 'Consolas', monospace;
+    background: #1e1e1e;
+    color: #d4d4d4;
+    padding: 15px;
+    resize: vertical;
+    min-height: 150px;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 6px;
+    border: 1px solid #3c3c3c;
+}
+
+#sqlConsole:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* Zone de résultats */
+#sqlExecutionContainer {
+    margin-top: 20px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    background: #f8f9fa;
+    min-height: 100px;
+}
+
+#sqlExecutionResult {
+    overflow-x: auto;
+    padding: 15px;
+}
+
+/* Tableau des résultats */
+#sqlExecutionResult table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+#sqlExecutionResult th {
+    background: #343a40;
+    color: #fff;
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #454d55;
+    position: relative;
+}
+
+#sqlExecutionResult td {
+    padding: 8px 10px;
+    border: 1px solid #dee2e6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 250px;
+}
+
+#sqlExecutionResult tr:hover {
+    background: #f1f1f1;
+}
+
+/* Resizer pour les colonnes */
+.resizer {
+    width: 5px;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    right: 0;
+    cursor: col-resize;
+    background: transparent;
+}
+
+.resizer:hover {
+    background: #007bff;
+}
+
+/* Pagination */
+.pagination-controls {
+    padding: 15px;
+    text-align: center;
+    background: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.pagination-btn {
+    margin: 2px;
+    padding: 6px 12px;
+    border: 1px solid #dee2e6;
+    background: #fff;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.pagination-btn:hover {
+    background: #007bff;
+    color: #fff;
+    border-color: #007bff;
+}
+
+.pagination-btn.active {
+    background: #007bff;
+    color: #fff;
+    border-color: #007bff;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Alertes */
+.alert {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+.alert-info {
+    background: #d1ecf1;
+    border-left: 4px solid #17a2b8;
+    color: #0c5460;
+}
+
+.alert-danger {
+    background: #f8d7da;
+    border-left: 4px solid #dc3545;
+    color: #721c24;
+}
+
+.alert-success {
+    background: #d4edda;
+    border-left: 4px solid #28a745;
+    color: #155724;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #sqlExecutionResult table {
+        font-size: 11px;
+    }
+    
+    #sqlExecutionResult th,
+    #sqlExecutionResult td {
+        padding: 6px 8px;
+    }
+    
+    .form-inline {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    #sqlPassword {
+        width: 100% !important;
+    }
+}

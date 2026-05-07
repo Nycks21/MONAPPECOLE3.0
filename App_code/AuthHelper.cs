@@ -29,6 +29,37 @@ public static class AuthHelper
         }
     }
 
+    // NOUVELLE MÉTHODE : Récupère le nom d'utilisateur depuis la session
+    public static string GetUsername()
+    {
+        HttpContext context = HttpContext.Current;
+        if (context.Session["username"] != null)
+        {
+            return context.Session["username"].ToString();
+        }
+        
+        // Si pas en session, essayer de récupérer depuis la base
+        if (context.Session["IDUSER"] != null)
+        {
+            int idUser = (int)context.Session["IDUSER"];
+            using (SqlConnection conn = new SqlConnection(connStr))
+            {
+                SqlCommand cmd = new SqlCommand("SELECT NOM_UTILISATEUR FROM USERS WHERE IDUSER = @id", conn);
+                cmd.Parameters.AddWithValue("@id", idUser);
+                conn.Open();
+                object result = cmd.ExecuteScalar();
+                if (result != null)
+                {
+                    string username = result.ToString();
+                    context.Session["username"] = username;
+                    return username;
+                }
+            }
+        }
+        
+        return "Utilisateur";
+    }
+
     // NOUVELLE MÉTHODE : Vérifie si l'utilisateur est Admin (Role 0)
     public static bool IsSuperAdmin()
     {

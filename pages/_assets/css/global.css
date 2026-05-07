@@ -659,84 +659,211 @@ select.form-control { appearance: auto; }
     box-shadow: 0 0 8px rgba(46,204,113,.2);
 }
 
-/* ═══════════════════════════════════════════════
-   MODAL
-═══════════════════════════════════════════════ */
+/* ============================================
+   MODALS STYLES COMPLETS (À AJOUTER)
+============================================ */
+
+/* Modal principal */
 .modal {
     display: none;
     position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.45);
-    z-index: 1060;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-}
-.modal.open { display: flex; }
-
-/* Modals Bootstrap (.modal.fade) */
-.modal.fade { display: none; }
-.modal.fade.show { display: flex !important; align-items: center; justify-content: center; }
-
-.modal-dialog {
+    top: 0;
+    left: 0;
     width: 100%;
-    max-width: 700px;
-    margin: auto;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1060;
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
 }
-.modal-dialog.modal-lg { max-width: 860px; }
+
+.modal.show,
+.modal.open {
+    display: flex !important;
+}
 
 .modal-content {
-    background: #fff;
-    border-radius: var(--radius);
-    box-shadow: 0 8px 32px rgba(0,0,0,.18);
-    width: 100%;
-    max-height: 90vh;
+    position: relative;
+    background-color: #fff;
+    margin: 30px auto;
+    border-radius: 12px;
+    max-width: 700px;
+    width: 90%;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    animation: modalFadeIn 0.3s ease;
+    border: 1px solid #dee2e6;
     display: flex;
     flex-direction: column;
-    animation: modalIn .2s ease;
+    max-height: 90vh; /* Hauteur maximale de la modal */
 }
 
-@keyframes modalIn {
-    from { transform: translateY(-20px); opacity: 0; }
-    to   { transform: translateY(0);    opacity: 1; }
+/* Animation */
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
+/* En-tête de la modal */
+/* Header fixe */
 .modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     padding: 16px 20px;
-    border-bottom: 1px solid var(--border);
-    border-radius: var(--radius) var(--radius) 0 0;
-}
-.modal-header h3,
-.modal-header h5.modal-title {
-    font-size: var(--fs-h3);
-    font-weight: 700;
-    color: var(--text);
+    border-bottom: 1px solid #dee2e6;
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 8px;
-    margin: 0;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 12px 12px 0 0;
+    flex-shrink: 0; /* Empêche le rétrécissement */
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
-.modal-header.bg-primary h5 { color: #fff; }
-.modal-header i { color: var(--primary); }
 
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #343a40;
+}
+
+.modal-header h3 i {
+    margin-right: 8px;
+    color: #007bff;
+}
+
+/* Bouton de fermeture */
+.btn-close-modal {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #6c757d;
+    transition: color 0.2s;
+    line-height: 1;
+    padding: 0 8px;
+}
+
+.btn-close-modal:hover {
+    color: #dc3545;
+}
+
+/* Corps défilant */
 .modal-body {
     padding: 20px;
     overflow-y: auto;
-    flex: 1;
+    flex: 1 1 auto; /* Prend tout l'espace restant et défile */
+    max-height: calc(90vh - 140px); /* Hauteur totale moins header et footer */
 }
 
+/* Footer fixe */
 .modal-footer {
+    padding: 16px 20px;
+    border-top: 1px solid #dee2e6;
     display: flex;
     justify-content: flex-end;
     gap: 10px;
-    padding: 14px 20px;
-    border-top: 1px solid var(--border);
-    background: var(--body-bg);
-    border-radius: 0 0 var(--radius) var(--radius);
+    background: #f8f9fa;
+    border-radius: 0 0 12px 12px;
+    flex-shrink: 0; /* Empêche le rétrécissement */
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+}
+
+/* Styles pour les formulaires dans les modals */
+.modal-body .form-group {
+    margin-bottom: 15px;
+}
+
+.modal-body .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #495057;
+    font-size: 0.85rem;
+}
+
+.modal-body .form-group label .text-danger {
+    color: #dc3545;
+}
+
+.modal-body .form-control {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.modal-body .form-control:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.modal-body .form-control[readonly],
+.modal-body .form-control:disabled {
+    background-color: #e9ecef;
+    cursor: not-allowed;
+}
+
+.modal-body textarea.form-control {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.modal-body select.form-control {
+    cursor: pointer;
+}
+
+/* Layout en lignes pour les modals */
+.modal-body .row {
+    display: flex;
     flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 5px;
+}
+
+.modal-body .col-md-6 {
+    flex: 1;
+    min-width: calc(50% - 15px);
+}
+
+.modal-body .form-row {
+    margin-bottom: 15px;
+}
+
+/* Style spécifique pour la modal élève */
+.modal-eleve {
+    max-width: 750px;
+}
+
+/* Responsive pour les modals */
+@media (max-width: 768px) {
+    .modal-content {
+        width: 95%;
+        margin: 20px auto;
+    }
+    
+    .modal-body .col-md-6 {
+        min-width: 100%;
+    }
+    
+    .modal-header h3 {
+        font-size: 1.1rem;
+    }
+    
+    .modal-body {
+        padding: 15px;
+    }
 }
 
 .close {
@@ -750,6 +877,17 @@ select.form-control { appearance: auto; }
     color: inherit;
 }
 .close:hover { opacity: .75; }
+
+/* Pour la modal de filtre (optionnel, si besoin de personnalisation) */
+.modal-filter .modal-content {
+    max-width: 500px;
+}
+
+/* Ajustement de la hauteur du body pour la filterModal */
+.modal-filter .modal-body {
+    max-height: calc(90vh - 140px);
+    overflow-y: auto;
+}
 
 /* ═══════════════════════════════════════════════
    ALERTES

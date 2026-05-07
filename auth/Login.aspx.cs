@@ -179,7 +179,7 @@ public partial class Login : Page
         Session["SESSION_TOKEN"]  = newToken;
         Session["PC"]             = currentPC;
 
-        Response.Redirect("~/pages/accueil/dashboards/index.aspx", false);
+        Response.Redirect("~/pages/_shell/shell/shell.aspx", false);
         Context.ApplicationInstance.CompleteRequest();
     }
 
